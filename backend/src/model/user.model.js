@@ -35,7 +35,6 @@ userSchema.methods.createToken = async function() {
     return jwt.sign(
         {
             _id: this._id,
-            fullName: this.fullName
         }, 
         process.env.JWT_SECRET,
         {

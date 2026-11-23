@@ -1,3 +1,4 @@
+import { FoodPartner } from "../model/foodpartner.model.js";
 import { User } from "../model/user.model.js";
 import bcrypt from "bcrypt"
 
@@ -90,4 +91,128 @@ const loginUser = async(req, res) => {
     }
 }
 
-export {registerUser, loginUser}
+const logoutUser = async(req, res) => {
+    try {
+        const options = {
+            httpOnly: true,
+            secure: true
+        }
+
+        res
+        .status(200)
+        .clearCookie("token", options)
+        .json({message: "User logged out successfully"})
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json("Internal Server Error")
+    }
+}
+
+const registerFoodPartner = async(req, res) => {
+    try {
+        const {name, email, password} = req.body
+
+        if(!name || !email) {
+            return res.status(400).json("Name or Email is Invalid")
+        }
+
+        const existedUser = await FoodPartner.findOne({email})
+
+        if(existedUser) {
+            return res.status(400).json("User already exist")
+        }
+
+        const foodPartner = await FoodPartner.create({
+            name,
+            email,
+            password,
+        })
+
+        const newFoodPartner = await FoodPartner.findOne({email}).select("-password")
+
+        if(!newFoodPartner) {
+            return res.status(404).json({message: "Error while registering the food partner."})
+        }
+
+        const token = await foodPartner.createToken();
+
+        if(!token) {
+            return res.status(400).json({message: "Token not found"})
+        }
+
+        const options = {
+            httpOnly: true,
+            secure: true,
+        }
+
+        return res
+        .status(201)
+        .cookie("token", token, options)
+        .json(newFoodPartner, {message: "food partner registered successfully"})
+    } catch(error) {
+        console.log(error);
+        return res.status(500).json("Internal Server Error")
+    }
+}
+
+const loginFoodPartner = async(req, res) => {
+    try {
+        const {email, password} = req.body
+
+        if(!email) {
+            return res.status(400).json("Name is Invalid")
+        }
+
+        const user = await FoodPartner.findOne({email})
+
+        if(!user) {
+            return res.status(400).json("User does not exist")
+        }
+
+        const isPassword = user.comparePassword(password)
+
+        if(!isPassword) {
+            return res.status(400).json({message: "Invalid password"})
+        }
+
+        const token = await user.createToken();
+
+        if(!token) {
+            return res.status(400).json({message: "Token not found"})
+        }
+
+        const options = {
+            httpOnly: true,
+            secure: true,
+        }
+
+        return res
+        .status(200)
+        .cookie("token", token, options)
+        .json(token, {message: "food partner logged in successfully"})
+    } catch(error) {
+        console.log(error);
+        return res.status(500).json("Internal Server Error")
+    }
+}
+
+const logoutFoodPartner = async(req, res) => {
+    try {
+        const options = {
+            httpOnly: true,
+            secure: true,
+        }
+
+        return res
+        .status(200)
+        .clearCookie("token", options)
+        .json({message: "User logged out successfully"})
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json("Internal Server Error")
+    }
+}
+
+
+
+export {registerUser, loginUser, logoutUser, registerFoodPartner, loginFoodPartner, logoutFoodPartner}

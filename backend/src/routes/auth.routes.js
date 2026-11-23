@@ -1,9 +1,16 @@
 import express from "express"
-import { loginUser, registerUser } from "../controllers/auth.controllers.js"
+import { loginFoodPartner, loginUser, logoutFoodPartner, logoutUser, registerFoodPartner, registerUser } from "../controllers/auth.controllers.js"
 
 const router = express.Router()
 
-router.route("/register").post(registerUser)
-router.route("/login").post(loginUser)
+//User
+router.route("/user/register").post(registerUser)
+router.route("/user/login").post(loginUser)
+router.route("/user/logout").get(logoutUser)
+
+//Food Partner
+router.route("/food-partner/register").post(registerFoodPartner)
+router.route("/food-partner/login").post(loginFoodPartner)
+router.route("/food-partner/logout").get(logoutFoodPartner)
 
 export default router
