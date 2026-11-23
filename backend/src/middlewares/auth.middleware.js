@@ -1,5 +1,6 @@
 import { FoodPartner } from "../model/foodpartner.model.js"
 import jwt from "jsonwebtoken"
+import { User } from "../model/user.model.js"
 
 
 const verifyFoodPartner = async(req, res, next) => {
@@ -26,4 +27,28 @@ const verifyFoodPartner = async(req, res, next) => {
     }
 }
 
-export {verifyFoodPartner}
+const verifyUser = async(req, res, next) => {
+    try {
+        const token = req.cookies?.token || req.header("Authorization")?.replace("Bearer ", "")
+
+        if(!token) {
+            return res.status(401).json({message: "Token not found"})
+        }
+
+        const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+
+        const user = await User.findById(decodedToken)
+
+        if(!user) {
+            return res.status(401).json("User not found")
+        }
+
+        req.user = user
+
+        next()
+    } catch(error) {
+        return res.status(500).json(error.message)
+    }
+}
+
+export {verifyFoodPartner, verifyUser}

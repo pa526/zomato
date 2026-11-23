@@ -38,4 +38,19 @@ const createFood = async(req, res) => {
     }
 }
 
-export {createFood}
+const getFoodItems = async(req, res) => {
+    try {
+        const foodItems = await FoodItem.find({})
+
+        res
+        .status(200)
+        .json({
+            message: "Food items fetched successfully",
+            foodItems
+        })
+    } catch(error) {
+        return res.status(500).json(error.message)
+    }
+}
+
+export {createFood, getFoodItems}
