@@ -7,6 +7,14 @@ const foodPartnerSchema = new Schema({
         type: String,
         required: true,
     },
+    contact: {
+        type: Number,
+        required: true,
+    },
+    address: {
+        type: String,
+        required: true,
+    },
     email: {
         type: String,
         unique: true,

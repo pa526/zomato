@@ -6,6 +6,9 @@ import bcrypt from "bcrypt"
 const registerUser = async(req, res) => {
     try {
         const {fullName, email, password} = req.body;
+        console.log(fullName)
+        console.log(email)
+        console.log(password)
 
         if([fullName, email, password].some((field) => field?.trim() === "")) {
             return res.status(400).json({message: "Invalid user credentials"})
@@ -18,7 +21,7 @@ const registerUser = async(req, res) => {
         }
 
         const newUser = await User.create({
-            fullName: fullName.toLowerCase(), 
+            fullName,
             email,
             password
         })
@@ -43,7 +46,7 @@ const registerUser = async(req, res) => {
         return res
         .status(201)
         .cookie("token", token, options)
-        .json(createdUser, token, {message: "User created successfully"})
+        .json(createdUser, {message: "User created successfully", token})
     } catch (error) {
         console.log(error);
         return res.status(500).json({message: "Internal Server Error"})
@@ -110,7 +113,7 @@ const logoutUser = async(req, res) => {
 
 const registerFoodPartner = async(req, res) => {
     try {
-        const {name, email, password} = req.body
+        const {name, email, password, contact, address} = req.body
 
         if(!name || !email) {
             return res.status(400).json("Name or Email is Invalid")
@@ -126,6 +129,8 @@ const registerFoodPartner = async(req, res) => {
             name,
             email,
             password,
+            contact, 
+            address,
         })
 
         const newFoodPartner = await FoodPartner.findOne({email}).select("-password")
