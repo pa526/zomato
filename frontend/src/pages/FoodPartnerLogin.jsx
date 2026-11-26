@@ -1,6 +1,35 @@
-import { Link } from 'react-router-dom'
+import axios from 'axios'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 function FoodPartnerLogin() {
+  const navigate = useNavigate()
+    const [foodPartner, setFoodPartner] = useState({
+      email: "",
+      password: "",
+    })
+  
+    const handleSubmit = async (e) => {
+      e.preventDefault()
+      try {
+        const {data} = await axios.post("http://localhost:3000/api/v1/auth/food-partner/login", foodPartner, {withCredentials: true});
+        // const parseResponse = await response.json();
+        
+        if(data.success) {
+          toast.success(data.message)
+          navigate('/create-food')
+        } else {
+          toast.error(data.message)
+        }
+  
+      } catch(error) {  
+        console.log(error.message);
+        toast.error(error.message);
+      }
+    }
+  
+
   return (
     <main className="min-h-dvh bg-[#faf9f7] text-neutral-950 dark:bg-[#111111] dark:text-white">
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
@@ -93,6 +122,8 @@ function FoodPartnerLogin() {
                     placeholder="you@restaurant.com"
                     required
                     type="email"
+                    value={foodPartner.email}
+                    onChange={(e) => setFoodPartner({...foodPartner, email: e.target.value})}
                   />
                 </div>
                 <div>
@@ -110,12 +141,15 @@ function FoodPartnerLogin() {
                     placeholder="Enter your password"
                     required
                     type="password"
+                    value={foodPartner.password}
+                    onChange={(e) => setFoodPartner({...foodPartner, password: e.target.value})}
                   />
                 </div>
               </div>
               <button
                 className="mt-6 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
                 type="button"
+                onClick={handleSubmit}
               >
                 Log in
               </button>

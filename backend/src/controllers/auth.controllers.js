@@ -163,25 +163,25 @@ const loginFoodPartner = async(req, res) => {
         const {email, password} = req.body
 
         if(!email) {
-            return res.status(400).json("Name is Invalid")
+            return res.status(400).json({success: false, message: "Email not found"})
         }
 
         const user = await FoodPartner.findOne({email})
 
         if(!user) {
-            return res.status(400).json("User does not exist")
+            return res.status(404).json({success: false, message: "Incorrect Password or Email"})
         }
 
         const isPassword = user.comparePassword(password)
 
         if(!isPassword) {
-            return res.status(400).json({message: "Invalid password"})
+            return res.status(400).json({success: false, message: "Email or Password is incorrect"})
         }
 
         const token = await user.createToken();
 
         if(!token) {
-            return res.status(400).json({message: "Token not found"})
+            return res.status(400).json({success: false, message: "Token Not Found"})
         }
 
         const options = {
@@ -192,10 +192,10 @@ const loginFoodPartner = async(req, res) => {
         return res
         .status(200)
         .cookie("token", token, options)
-        .json(token, {message: "food partner logged in successfully"})
+        .json({success: true, message: "Food partner logged in successfully"})
     } catch(error) {
         console.log(error);
-        return res.status(500).json("Internal Server Error")
+        return res.status(500).json({success: false, message: error.message})
     }
 }
 

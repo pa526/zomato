@@ -6,9 +6,11 @@ import { toast } from 'react-toastify'
 function FoodPartnerRegister() {
   const navigate = useNavigate()
   const [foodPartner, setFoodPartner] = useState({
-    fullName: "",
+    name: "",
     email: "",
     password: "",
+    address: "",
+    contact: "",
   })
 
   const handleSubmit = async (e) => {
@@ -122,6 +124,8 @@ function FoodPartnerRegister() {
                     placeholder="Street, city, postal code"
                     required
                     type="text"
+                    value={foodPartner.address}
+                    onChange={(e) => setFoodPartner({...foodPartner, address: e.target.value})}
                   />
                 </div>
                 <div>
@@ -139,6 +143,8 @@ function FoodPartnerRegister() {
                     placeholder="Owner or manager name"
                     required
                     type="text"
+                    value={foodPartner.name}
+                    onChange={(e) => setFoodPartner({...foodPartner, name: e.target.value})}
                   />
                 </div>
                 <div>
@@ -156,6 +162,8 @@ function FoodPartnerRegister() {
                     placeholder="you@restaurant.com"
                     required
                     type="email"
+                    value={foodPartner.email}
+                    onChange={(e) => setFoodPartner({...foodPartner, email: e.target.value})}
                   />
                 </div>
                 <div>
@@ -163,16 +171,18 @@ function FoodPartnerRegister() {
                     className="mb-2 block text-sm font-medium text-neutral-700 dark:text-neutral-300"
                     htmlFor="phone"
                   >
-                    Phone number
+                    Contact
                   </label>
                   <input
                     autoComplete="tel"
                     className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-[#e23744] focus:ring-4 focus:ring-[#e23744]/10 dark:border-neutral-700 dark:bg-neutral-950 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-[#ff6573] dark:focus:ring-[#ff6573]/10"
-                    id="phone"
-                    name="phone"
+                    id="contact"
+                    name="contact"
                     placeholder="Your contact number"
                     required
                     type="tel"
+                    value={foodPartner.contact}
+                    onChange={(e) => setFoodPartner({...foodPartner, contact: e.target.value})}
                   />
                 </div>
                 <div>
@@ -190,12 +200,15 @@ function FoodPartnerRegister() {
                     placeholder="Create a password"
                     required
                     type="password"
+                    value={foodPartner.password}
+                    onChange={(e) => setFoodPartner({...foodPartner, password: e.target.value})}
                   />
                 </div>
               </div>
               <button
                 className="mt-6 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
                 type="button"
+                onClick={handleSubmit}
               >
                 Create partner account
               </button>
