@@ -6,9 +6,6 @@ import bcrypt from "bcrypt"
 const registerUser = async(req, res) => {
     try {
         const {fullName, email, password} = req.body;
-        console.log(fullName)
-        console.log(email)
-        console.log(password)
 
         if([fullName, email, password].some((field) => field?.trim() === "")) {
             return res.status(400).json({message: "Invalid user credentials"})
@@ -56,6 +53,7 @@ const registerUser = async(req, res) => {
 const loginUser = async(req, res) => {
     try {   
         const {email, password} = req.body;
+        
 
         if(!email) {
             return res.status(400).json({message: "Invalid user credentials"})
@@ -64,19 +62,19 @@ const loginUser = async(req, res) => {
         const user = await User.findOne({email})
 
         if(!user) {
-            return res.status(400).json({message: "User not found"})
+            return res.status(400).json({success: false, message: "User not found"})
         }
 
         const isPassword = await user.comparePassword(password)
         
         if(!isPassword) {
-            return res.status(400).json({message: "Invalid email or password"})
+            return res.status(400).json({success: false, message: "Password is incorrect"})
         }
 
         const token = await user.createToken()
-
+        
         if(!token) {
-            return res.status(400).json({message: "Invalid token"})
+            return res.status(400).json({success: false, message: "Invalid token"})
         }
 
         const options = {
@@ -87,10 +85,10 @@ const loginUser = async(req, res) => {
         return res
         .status(200)
         .cookie("token", token, options)
-        .json(token, {message: "User Logged in successfully"})        
+        .json({success: true, message: "User Logged in successfully", token})        
     } catch (error) {
         console.log(error.message)
-        return res.status(500).json({message: "Internal Server Error"})
+        return res.status(500).json({success: false, message: error.message})
     }
 }
 
@@ -104,10 +102,10 @@ const logoutUser = async(req, res) => {
         res
         .status(200)
         .clearCookie("token", options)
-        .json({message: "User logged out successfully"})
+        .json({success: true, message: "User logged out successfully"})
     } catch (error) {
         console.log(error);
-        return res.status(500).json("Internal Server Error")
+        return res.status(500).json({success: false, message: error.message})    
     }
 }
 
@@ -115,14 +113,14 @@ const registerFoodPartner = async(req, res) => {
     try {
         const {name, email, password, contact, address} = req.body
 
-        if(!name || !email) {
-            return res.status(400).json("Name or Email is Invalid")
+        if([name, email, password, contact, address].some((field) => field?.trim() === "")) {
+            return res.status(400).json({success: false, message: "Invalid User credentials"})
         }
 
         const existedUser = await FoodPartner.findOne({email})
 
         if(existedUser) {
-            return res.status(400).json("User already exist")
+            return res.status(400).json({success: false, message: "User Already Exists"})        
         }
 
         const foodPartner = await FoodPartner.create({
@@ -136,13 +134,13 @@ const registerFoodPartner = async(req, res) => {
         const newFoodPartner = await FoodPartner.findOne({email}).select("-password")
 
         if(!newFoodPartner) {
-            return res.status(404).json({message: "Error while registering the food partner."})
+            return res.status(400).json({success: false, message: "Mistake while registering the food partner"})        
         }
 
         const token = await foodPartner.createToken();
 
         if(!token) {
-            return res.status(400).json({message: "Token not found"})
+            return res.status(400).json({success: false, message: "Invalid token"})
         }
 
         const options = {
@@ -153,10 +151,10 @@ const registerFoodPartner = async(req, res) => {
         return res
         .status(201)
         .cookie("token", token, options)
-        .json(newFoodPartner, {message: "food partner registered successfully"})
+        .json({success: true, message: "Food Partner registered successfully"})
     } catch(error) {
         console.log(error);
-        return res.status(500).json("Internal Server Error")
+        return res.status(500).json({success: false, message: error.message})
     }
 }
 

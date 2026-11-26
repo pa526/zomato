@@ -1,6 +1,30 @@
-import { Link } from 'react-router-dom'
+import axios from 'axios'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 function UserLogin() {
+  const navigate = useNavigate()
+  const [user, setUser] = useState({
+    email: "",
+    password: "",
+  })
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    try {
+      const response = await axios.post("http://localhost:3000/api/v1/auth/user/login", user, {withCredentials: true});
+      // const parseResponse = await response.json();
+      if(response.data.success) {
+        navigate("/")
+      }
+    } catch(error) {  
+      console.log(error);
+      toast.error(error);
+    }
+  }
+
+
   return (
     <main className="min-h-dvh bg-[#faf9f7] text-neutral-950 dark:bg-[#111111] dark:text-white">
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
@@ -93,6 +117,8 @@ function UserLogin() {
                     placeholder="you@example.com"
                     required
                     type="email"
+                    value={user.email}
+                    onChange={(e) => setUser({...user, email: e.target.value})}
                   />
                 </div>
                 <div>
@@ -110,12 +136,15 @@ function UserLogin() {
                     placeholder="Enter your password"
                     required
                     type="password"
+                    value={user.password}
+                    onChange={(e) => setUser({...user, password: e.target.value})}
                   />
                 </div>
               </div>
               <button
                 className="mt-6 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
-                type="button"
+                type="button" 
+                onClick={handleSubmit}
               >
                 Log in
               </button>

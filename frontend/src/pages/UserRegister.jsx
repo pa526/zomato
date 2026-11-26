@@ -1,10 +1,11 @@
 import axios from 'axios'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from "react-toastify"
 
 
 function UserRegister() {
+  const navigate = useNavigate()
   const [user, setUser] = useState({
     fullName: "",
     email: "",
@@ -16,9 +17,9 @@ function UserRegister() {
     try {
       const response = await axios.post("http://localhost:3000/api/v1/auth/user/register", user, {withCredentials: true});
       // const parseResponse = await response.json();
-
-      console.log(response)
-
+      console.log(response.data)
+      
+      navigate("/")
 
     } catch(error) {  
       console.log(error.message);

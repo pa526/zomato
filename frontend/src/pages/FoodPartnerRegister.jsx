@@ -1,6 +1,35 @@
-import { Link } from 'react-router-dom'
+import axios from 'axios'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 function FoodPartnerRegister() {
+  const navigate = useNavigate()
+  const [foodPartner, setFoodPartner] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+  })
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    try {
+      const {data} = await axios.post("http://localhost:3000/api/v1/auth/food-partner/register", foodPartner, {withCredentials: true});
+      // const parseResponse = await response.json();
+      
+      if(data.success) {
+        toast.success(data.message)
+        navigate('/create-food')
+      } else {
+        toast.error(data.message)
+      }
+
+    } catch(error) {  
+      console.log(error.message);
+      toast.error(error.message);
+    }
+  }
+
   return (
     <main className="min-h-dvh bg-[#faf9f7] text-neutral-950 dark:bg-[#111111] dark:text-white">
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
