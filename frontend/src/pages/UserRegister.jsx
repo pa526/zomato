@@ -15,11 +15,14 @@ function UserRegister() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const response = await axios.post("http://localhost:3000/api/v1/auth/user/register", user, {withCredentials: true});
-      // const parseResponse = await response.json();
-      console.log(response.data)
-      
-      navigate("/")
+      const {data} = await axios.post("http://localhost:3000/api/v1/auth/user/register", user, {withCredentials: true});
+            
+      if(data.success) {
+        toast.success(data.message)
+        navigate("/")
+      } else {
+        toast.error(data.message)
+      }
 
     } catch(error) {  
       console.log(error.message);

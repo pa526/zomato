@@ -14,7 +14,6 @@ function FoodPartnerLogin() {
       e.preventDefault()
       try {
         const {data} = await axios.post("http://localhost:3000/api/v1/auth/food-partner/login", foodPartner, {withCredentials: true});
-        // const parseResponse = await response.json();
         
         if(data.success) {
           toast.success(data.message)
