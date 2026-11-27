@@ -1,4 +1,5 @@
 import { FoodItem } from "../model/foodItem.model.js";
+import { FoodPartner } from "../model/foodpartner.model.js";
 import uploadFile from "../utils/imageKit.js"
 import { v4 as uuidv4 } from "uuid";
 
@@ -45,12 +46,14 @@ const getFoodItems = async(req, res) => {
         res
         .status(200)
         .json({
+            success: true,
             message: "Food items fetched successfully",
             foodItems
         })
     } catch(error) {
-        return res.status(500).json(error.message)
+        return res.status(500).json({success: false, message: error.message})
     }
 }
+
 
 export {createFood, getFoodItems}

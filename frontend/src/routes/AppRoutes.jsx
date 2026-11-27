@@ -6,6 +6,7 @@ import UserRegister from '../pages/UserRegister'
 import { ToastContainer } from 'react-toastify';
 import Home from '../pages/Home'
 import CreateFood from '../pages/CreateFood'
+import Profile from '../pages/Profile'
 
 const AppRoutes = () => {
   return (
@@ -21,8 +22,9 @@ const AppRoutes = () => {
           element={<FoodPartnerRegister />}
         />
         <Route path="/food-partner/login" element={<FoodPartnerLogin />} />
-        <Route path="*" element={<Navigate to="/user/login" replace />} />
+      
         <Route path='/create-food' element={<CreateFood/>}/>
+        <Route path='/food-partner/:profile' element={<Profile/>}/>
       </Routes>
     </Router>
     </>
