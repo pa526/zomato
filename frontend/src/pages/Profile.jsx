@@ -5,21 +5,17 @@ import { toast } from "react-toastify"
 
 
 const Profile = () => {
-    const {profile} = useParams()
-    const [foodPartnerProfile, setFoodPartnerProfile] = useState({
-        name: "",
-        contact: 0,
-        email: "",
-        password: "",
-        address: ""
-    });
+    const {id} = useParams()
+    const [foodPartnerProfile, setFoodPartnerProfile] = useState(null);
+    const [videos, setVideos] = useState([]);
 
     const getProfile = async() => {
         try {
-            const {data} = await axios.get(`http://localhost:3000/api/v1/food-partner/${profile}`, {withCredentials: true})
+            const {data} = await axios.get(`http://localhost:3000/api/v1/food-partner/${id}`, {withCredentials: true})
             console.log(data)
             if(data.success) {
-                setFoodPartnerProfile(data.message)
+                setFoodPartnerProfile(data.message[0])
+                setVideos(data.message.map((foodItem) => foodItem.video))
             } else {
                 toast.error(data.message)
             }
@@ -41,10 +37,10 @@ const Profile = () => {
             </div>
             <div className="min-w-0 flex-1 space-y-2">
               <div className="rounded-md border border-neutral-200 bg-white px-3 py-2 text-right text-sm font-medium dark:border-neutral-700 dark:bg-neutral-950">
-                {foodPartnerProfile.name}
+                {foodPartnerProfile?.name}
               </div>
               <div className="rounded-md border border-neutral-200 bg-white px-3 py-2 text-right text-sm text-neutral-600 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-300">
-                {foodPartnerProfile.address}
+                {foodPartnerProfile?.address}
               </div>
             </div>
           </div>
@@ -52,7 +48,7 @@ const Profile = () => {
           <div className="mt-5 grid grid-cols-2 gap-3 text-center">
             <div className="rounded-xl border border-neutral-200 bg-[#faf9f7] px-2 py-3 dark:border-neutral-800 dark:bg-neutral-950">
               <p className="text-xs text-neutral-500 dark:text-neutral-400">Total meals</p>
-              <p className="mt-1 text-lg font-semibold text-[#e23744] dark:text-[#ff6573]">43</p>
+              <p className="mt-1 text-lg font-semibold text-[#e23744] dark:text-[#ff6573]">{foodPartnerProfile?.totalMeals}</p>
             </div>
             <div className="rounded-xl border border-neutral-200 bg-[#faf9f7] px-2 py-3 dark:border-neutral-800 dark:bg-neutral-950">
               <p className="text-xs text-neutral-500 dark:text-neutral-400">Customers served</p>
@@ -63,15 +59,16 @@ const Profile = () => {
         </section>
 
         <section aria-label="Food videos" className="grid grid-cols-3 gap-px bg-neutral-200 dark:bg-neutral-800">
-          {Array.from({ length: 12 }, (_, index) => (
-            <div
-              className="flex aspect-[3/4] items-center justify-center bg-neutral-100 p-3 dark:bg-neutral-950"
-              key={index}
-            >
-              <span className="rounded-md border border-[#e23744]/20 bg-white px-2 py-1 text-xs text-[#bd2937] dark:border-[#ff6573]/20 dark:bg-neutral-900 dark:text-[#ff929b]">
-                Video
-              </span>
-            </div>
+          {videos.map((video, index) => (
+            <video
+              key={video || index}
+              src={video}
+              muted
+              autoPlay
+              className="aspect-[3/4] w-full object-cover"
+              onMouseEnter={(event) => event.currentTarget.play()}
+              onMouseLeave={(event) => event.currentTarget.pause()}
+            />
           ))}
         </section>
       </div>
