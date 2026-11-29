@@ -42,7 +42,7 @@ const registerUser = async(req, res) => {
 
         return res
         .status(201)
-        .cookie("token", token, options)
+        .cookie("userToken", token, options)
         .json(createdUser, {message: "User created successfully", token})
     } catch (error) {
         console.log(error);
@@ -84,7 +84,7 @@ const loginUser = async(req, res) => {
 
         return res
         .status(200)
-        .cookie("token", token, options)
+        .cookie("userToken", token, options)
         .json({success: true, message: "User Logged in successfully", token})        
     } catch (error) {
         console.log(error.message)
@@ -101,7 +101,7 @@ const logoutUser = async(req, res) => {
 
         res
         .status(200)
-        .clearCookie("token", options)
+        .clearCookie("userToken", options)
         .json({success: true, message: "User logged out successfully"})
     } catch (error) {
         console.log(error);
@@ -150,7 +150,7 @@ const registerFoodPartner = async(req, res) => {
 
         return res
         .status(201)
-        .cookie("token", token, options)
+        .cookie("foodPartnerToken", token, options)
         .json({success: true, message: "Food Partner registered successfully"})
     } catch(error) {
         console.log(error);
@@ -191,7 +191,7 @@ const loginFoodPartner = async(req, res) => {
 
         return res
         .status(200)
-        .cookie("token", token, options)
+        .cookie("foodPartnerToken", token, options)
         .json({success: true, message: "Food partner logged in successfully"})
     } catch(error) {
         console.log(error);
@@ -208,7 +208,7 @@ const logoutFoodPartner = async(req, res) => {
 
         return res
         .status(200)
-        .clearCookie("token", options)
+        .clearCookie("foodPartnerToken", options)
         .json({message: "User logged out successfully"})
     } catch (error) {
         console.log(error);

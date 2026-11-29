@@ -5,8 +5,8 @@ import { User } from "../model/user.model.js"
 
 const verifyFoodPartner = async(req, res, next) => {
     try {
-        const token = req.cookies?.token || req.header("Authorization")?.replace("Bearer ", "")
-
+        const token = req.cookies?.foodPartnerToken || req.header("Authorization")?.replace("Bearer ", "")
+        console.log(token);
         if(!token) {
             return res.status(401).json({message: "Token not found"})
         }
@@ -23,13 +23,15 @@ const verifyFoodPartner = async(req, res, next) => {
 
         next()
     } catch(error) {
+        console.log(error.message)
         return res.status(500).json(error.message)
     }
 }
 
 const verifyUser = async(req, res, next) => {
     try {
-        const token = req.cookies?.token || req.header("Authorization")?.replace("Bearer ", "")
+        const token = req.cookies?.userToken || req.header("Authorization")?.replace("Bearer ", "")
+        console.log(token);
 
         if(!token) {
             return res.status(401).json({message: "Token not found"})
@@ -47,6 +49,7 @@ const verifyUser = async(req, res, next) => {
 
         next()
     } catch(error) {
+        console.log(error.message)
         return res.status(500).json(error.message)
     }
 }

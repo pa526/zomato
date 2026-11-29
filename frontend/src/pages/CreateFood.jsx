@@ -1,18 +1,48 @@
 
+import axios from "axios";
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const CreateFood = () => {
+  const navigate = useNavigate()
+
+  const [name, setName] = useState("")
+  const [description, setDescription] = useState("")
+
+  const [videoFile, setVideoFile] = useState(null)
+
   const [videoPreview, setVideoPreview] = useState(null)
 
-  useEffect(() => {
-    return () => {
-      if (videoPreview) URL.revokeObjectURL(videoPreview)
+  const createFood = async(e) => {
+    e.preventDefault();
+    try {
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("description", description);
+      formData.append("video", videoFile);
+
+      const {data} = await axios.post("http://localhost:3000/api/v1/food/create", formData, {withCredentials: true});
+      console.log(data);
+      if(data.success) {
+        toast.success(data.message)
+        navigate('/')
+      } else {
+        toast.error(data.message)
+      }
+    } catch(error) {
+      console.log(error.message);
+      toast.error(error.message);
     }
-  }, [videoPreview])
+  }
 
   const handleVideoPreview = (event) => {
     const selectedVideo = event.target.files?.[0]
-    setVideoPreview(selectedVideo ? URL.createObjectURL(selectedVideo) : null)
+
+    if (!selectedVideo) return
+
+    setVideoFile(selectedVideo) // actual file for backend
+    setVideoPreview(URL.createObjectURL(selectedVideo)) // URL only for preview
   }
 
   return (
@@ -68,6 +98,8 @@ const CreateFood = () => {
                     name="name"
                     placeholder="e.g. Truffle mushroom pasta"
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
                 </div>
 
@@ -78,6 +110,8 @@ const CreateFood = () => {
                     id="food-description"
                     name="description"
                     placeholder="Tell customers what makes this dish special..."
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
                   />
                 </div>
 
@@ -108,7 +142,7 @@ const CreateFood = () => {
                 </div>
               </div>
 
-              <button className="mt-7 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]" type="button">
+              <button onClick={createFood} className="mt-7 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]" type="button">
                 Publish food post
               </button>
             </div>

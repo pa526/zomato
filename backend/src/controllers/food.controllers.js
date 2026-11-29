@@ -8,19 +8,20 @@ const createFood = async(req, res) => {
         const {name, description} = req.body
         
         if(!name || !description) {
-            return res.status(401).json({message: "Invalid user credentials"})
+            return res.status(401).json({success: false, message: "Invalid user credentials"})
         }
 
         const video = req.file;
+        console.log(video)
 
         if(!video) {
-            return res.status(400).json("Video not found")
+            return res.status(400).json({success: false, message: "Video not found"})
         }
 
         const uploadedVideo = await uploadFile(video.buffer, uuidv4())
 
         if(!uploadedVideo) {
-            return res.status(401).json({message: "Some error occured while uploading"})
+            return res.status(401).json({success: false, message: "Some error occured while uploading"})
         }
 
         const foodItem = await FoodItem.create({
@@ -32,10 +33,11 @@ const createFood = async(req, res) => {
 
         return res
         .status(201)
-        .json({message: "Food Item Created Successfully", food: foodItem})
+        .json({success: true, message: "Food Item Created Successfully", food: foodItem})
 
     } catch(error) {
-        return res.status(500).json(error.message)
+        console.log(error.message);
+        return res.status(500).json({success: false, message: error.message})
     }
 }
 
