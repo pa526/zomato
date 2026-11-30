@@ -15,7 +15,7 @@ const foodItemSchema = new Schema({
     foodPartner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "FoodPartner"
-    }
+    },
 }, {timestamps: true})
 
 export const FoodItem = mongoose.model("FoodItem", foodItemSchema)
