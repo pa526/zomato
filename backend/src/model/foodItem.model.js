@@ -16,6 +16,10 @@ const foodItemSchema = new Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "FoodPartner"
     },
+    likeCount: {
+        type: Number,
+        default: 0,
+    }
 }, {timestamps: true})
 
 export const FoodItem = mongoose.model("FoodItem", foodItemSchema)

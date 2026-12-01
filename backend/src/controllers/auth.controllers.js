@@ -1,4 +1,5 @@
 import { FoodPartner } from "../model/foodpartner.model.js";
+import { Like } from "../model/likes.model.js";
 import { User } from "../model/user.model.js";
 import bcrypt from "bcrypt"
 
@@ -216,6 +217,17 @@ const logoutFoodPartner = async(req, res) => {
     }
 }
 
+const getUser = async(req, res) => {
+    try {
+        const likedItems = await Like.find({user: req.user._id})
+        console.log(req.user)
+        return res.status(200).json({success: true, likedItems})
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json("Internal Server Error")
+    }
+}
 
 
-export {registerUser, loginUser, logoutUser, registerFoodPartner, loginFoodPartner, logoutFoodPartner}
+
+export {registerUser, loginUser, logoutUser, registerFoodPartner, loginFoodPartner, logoutFoodPartner, getUser}

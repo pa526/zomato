@@ -41,6 +41,8 @@ const verifyUser = async(req, res, next) => {
 
         const user = await User.findById(decodedToken)
 
+        console.log(user)
+
         if(!user) {
             return res.status(401).json("User not found")
         }

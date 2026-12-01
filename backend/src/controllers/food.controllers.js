@@ -1,5 +1,6 @@
 import { FoodItem } from "../model/foodItem.model.js";
 import { FoodPartner } from "../model/foodpartner.model.js";
+import { Like } from "../model/likes.model.js";
 import uploadFile from "../utils/imageKit.js"
 import { v4 as uuidv4 } from "uuid";
 
@@ -59,7 +60,39 @@ const getFoodItems = async(req, res) => {
 
 const likeFoodItems = async(req, res) => {
     try {
+        const {foodId} = req.body;
         
+        const isAlreadyLiked = await Like.findOne({
+            user: req.user._id,
+            food: foodId,
+        })
+
+        if(isAlreadyLiked) {
+            const deletedLike = await Like.deleteOne({
+                user: req.user._id,
+                food: foodId,
+            })
+
+            const likeCount = await FoodItem.findByIdAndUpdate(foodId, {
+                $inc: {likeCount: -1},
+            })
+
+            return res.status(200).json({success: true, message: "Video unliked successfully"})
+        }
+
+        const likeVideo = await Like.create({
+            user: req.user._id,
+            food: foodId
+        })
+
+        await FoodItem.findByIdAndUpdate(foodId, {
+            $inc: {likeCount: 1},
+        })
+
+        console.log(likeVideo)
+
+        return res.status(201).json({success: true, message: "Video Liked successfully", likeVideo})
+
     } catch (error) {
         console.log(error.message);
         return res.status(500).json({success: false, message: error.message})
