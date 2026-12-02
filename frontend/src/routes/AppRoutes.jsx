@@ -15,6 +15,7 @@ const AppRoutes = () => {
     <Router>
       <Routes>
         <Route path="/" element={<Home/>} />
+        <Route path="/saved" element={<Home/>} />
         <Route path="/user/register" element={<UserRegister />} />
         <Route path="/user/login" element={<UserLogin />} />
         <Route

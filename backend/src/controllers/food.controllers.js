@@ -1,6 +1,7 @@
 import { FoodItem } from "../model/foodItem.model.js";
 import { FoodPartner } from "../model/foodpartner.model.js";
 import { Like } from "../model/likes.model.js";
+import { Save } from "../model/save.model.js";
 import uploadFile from "../utils/imageKit.js"
 import { v4 as uuidv4 } from "uuid";
 
@@ -89,7 +90,6 @@ const likeFoodItems = async(req, res) => {
             $inc: {likeCount: 1},
         })
 
-        console.log(likeVideo)
 
         return res.status(201).json({success: true, message: "Video Liked successfully", likeVideo})
 
@@ -99,5 +99,43 @@ const likeFoodItems = async(req, res) => {
     }
 }
 
+const saveFood = async(req, res) => {
+    try {
+        const {foodId} = req.body;
+        
+        const isAlreadySaved = await Save.findOne({
+            user: req.user._id,
+            food: foodId,
+        })
 
-export {createFood, getFoodItems, likeFoodItems}
+        if(isAlreadySaved) {
+            const deletedSave = await Save.deleteOne({
+                user: req.user._id,
+                food: foodId,
+            })
+
+            return res.status(200).json({success: true, message: "Video unsaved successfully"})
+        }
+
+        const saveVideo = await Save.create({
+            user: req.user._id,
+            food: foodId
+        })
+
+        console.log(saveVideo)
+
+        return res.status(201).json({success: true, message: "Video Saved successfully", saveVideo})
+
+    } catch (error) {
+        console.log(error.message);
+        return res.status(500).json({success: false, message: error.message})
+    }
+}
+
+const getAllSaveFood = async(req, res) => {
+    const saveFood = await Save.find({user: req.user._id})
+
+    return res.status(200).json({success: true, message: "Saved Food Items successfully", saveFood})
+}
+
+export {createFood, getFoodItems, likeFoodItems, saveFood, getAllSaveFood}
