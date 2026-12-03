@@ -7,6 +7,7 @@ import { ToastContainer } from 'react-toastify';
 import Home from '../pages/Home'
 import CreateFood from '../pages/CreateFood'
 import Profile from '../pages/Profile'
+import AuthRoute from '../components/AuthRoute'
 
 const AppRoutes = () => {
   return (
@@ -14,10 +15,14 @@ const AppRoutes = () => {
     <ToastContainer/>
     <Router>
       <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/saved" element={<Home/>} />
-        <Route path="/user/register" element={<UserRegister />} />
-        <Route path="/user/login" element={<UserLogin />} />
+        <Route element={<AuthRoute requiresAuth />}>
+          <Route path="/" element={<Home/>} />
+          <Route path="/saved" element={<Home/>} />
+        </Route>
+        <Route element={<AuthRoute requiresAuth={false} />}>
+          <Route path="/user/register" element={<UserRegister />} />
+          <Route path="/user/login" element={<UserLogin />} />
+        </Route>
         <Route
           path="/food-partner/register"
           element={<FoodPartnerRegister />}

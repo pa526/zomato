@@ -114,12 +114,20 @@ const saveFood = async(req, res) => {
                 food: foodId,
             })
 
+            const saveCount = await FoodItem.findByIdAndUpdate(foodId, {
+                $inc: {saveCount: -1},
+            })
+
             return res.status(200).json({success: true, message: "Video unsaved successfully"})
         }
 
         const saveVideo = await Save.create({
             user: req.user._id,
             food: foodId
+        })
+
+        const saveCount = await FoodItem.findByIdAndUpdate(foodId, {
+            $inc: {saveCount: 1},
         })
 
         console.log(saveVideo)
@@ -133,7 +141,7 @@ const saveFood = async(req, res) => {
 }
 
 const getAllSaveFood = async(req, res) => {
-    const saveFood = await Save.find({user: req.user._id})
+    const saveFood = await Save.find({user: req.user._id}).populate("food")
 
     return res.status(200).json({success: true, message: "Saved Food Items successfully", saveFood})
 }
