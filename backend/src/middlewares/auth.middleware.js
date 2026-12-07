@@ -31,7 +31,7 @@ const verifyFoodPartner = async(req, res, next) => {
 const verifyUser = async(req, res, next) => {
     try {
         const token = req.cookies?.userToken || req.header("Authorization")?.replace("Bearer ", "")
-        console.log(token);
+        //console.log(token);
 
         if(!token) {
             return res.status(401).json({message: "Token not found"})
@@ -41,7 +41,7 @@ const verifyUser = async(req, res, next) => {
 
         const user = await User.findById(decodedToken)
 
-        console.log(user)
+       // console.log(user)
 
         if(!user) {
             return res.status(401).json("User not found")

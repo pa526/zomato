@@ -1,18 +1,19 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { toast } from "react-toastify"
 
 
 const Profile = () => {
     const {id} = useParams()
+    const navigate = useNavigate()
     const [foodPartnerProfile, setFoodPartnerProfile] = useState(null);
     const [videos, setVideos] = useState([]);
 
     const getProfile = async() => {
         try {
             const {data} = await axios.get(`http://localhost:3000/api/v1/food-partner/${id}`, {withCredentials: true})
-            console.log(data)
+            //console.log(data)
             if(data.success) {
                 setFoodPartnerProfile(data.message[0])
                 setVideos(data.message.map((foodItem) => foodItem.video))
@@ -86,7 +87,13 @@ const Profile = () => {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {videos.map((video, index) => (
-              <div key={video || index} className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-200 shadow-sm ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/10">
+              <button
+                key={video || index}
+                type="button"
+                onClick={() => navigate(`/?video=${encodeURIComponent(video)}`)}
+                className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-200 text-left shadow-sm ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/10"
+                aria-label="Watch this video on home"
+              >
                 <video
                   src={video}
                   muted
@@ -100,7 +107,7 @@ const Profile = () => {
                     <span className="text-[9px]">▶</span> Playing
                   </span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </section>

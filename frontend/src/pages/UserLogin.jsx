@@ -14,7 +14,7 @@ function UserLogin() {
     e.preventDefault()
     try {
       const {data} = await axios.post("http://localhost:3000/api/v1/auth/user/login", user, {withCredentials: true});
-      
+      console.log(data)
       if(data.success) {
         toast.success(data.message)
         navigate("/")
