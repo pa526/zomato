@@ -50,7 +50,7 @@ const CreateFood = () => {
       <div className="mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-6xl flex-col sm:min-h-[calc(100dvh-3.5rem)]">
         <header className="flex items-center justify-between gap-4">
           <span className="text-[1.8rem] font-bold leading-none tracking-[-0.08em] text-[#e23744]">
-            zomato
+            SavorLoop
           </span>
           <span className="rounded-full border border-[#e23744]/15 bg-white px-3 py-1.5 text-xs font-medium text-[#bd2937] dark:border-[#ff6573]/20 dark:bg-neutral-900 dark:text-[#ff929b]">
             Restaurant partner

@@ -1,11 +1,12 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
 
 const Home = () => {
 
   const location = useLocation()
+  const navigate = useNavigate()
   const selectedVideo = new URLSearchParams(location.search).get("video")
   const [data, setData] = useState([])
   const [likedFoodIds, setLikedFoodIds] = useState([])
@@ -49,6 +50,19 @@ const Home = () => {
       toast.error(error.message)
     } finally {
       setIsSavingFood(false)
+    }
+  }
+
+  const logout = async() => {
+    try {
+      const { data } = await axios.get("http://localhost:3000/api/v1/auth/user/logout", { withCredentials: true })
+      if (data.success) {
+        navigate("/user/login")
+      } else {
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message)
     }
   }
 
@@ -323,6 +337,12 @@ const Home = () => {
           </svg>
           Create
         </Link>
+        <button type="button" onClick={logout} className="flex min-w-14 flex-col items-center gap-1 text-xs font-medium text-white/55 transition hover:text-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-6" aria-hidden="true">
+            <path d="M10 17l5-5-5-5M15 12H3M21 19V5a2 2 0 0 0-2-2h-5" />
+          </svg>
+          Logout
+        </button>
       </nav>
       {activeCommentFood && (
         <div className="fixed inset-0 z-40 flex items-end bg-black/60" onClick={() => setActiveCommentFood(null)}>

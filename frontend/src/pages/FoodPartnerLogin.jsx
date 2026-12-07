@@ -34,11 +34,11 @@ function FoodPartnerLogin() {
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
         <header className="flex items-center justify-between gap-4">
           <Link
-            aria-label="Zomato home"
+            aria-label="SavorLoop home"
             className="text-[1.8rem] font-bold leading-none tracking-[-0.08em] text-[#e23744]"
             to="/user/login"
           >
-            zomato
+            SavorLoop
           </Link>
           <nav
             aria-label="Account type"
@@ -154,7 +154,7 @@ function FoodPartnerLogin() {
               </button>
 
               <p className="mt-7 text-center text-sm text-neutral-500 dark:text-neutral-400">
-                New to Zomato for Restaurants?{' '}
+                New to SavorLoop for Restaurants?{' '}
                 <Link
                   className="font-semibold text-[#d72f3c] hover:text-[#b92330] dark:text-[#ff7b86] dark:hover:text-[#ffa0a7]"
                   to="/food-partner/register"
@@ -164,7 +164,7 @@ function FoodPartnerLogin() {
               </p>
             </div>
             <p className="mt-5 text-center text-xs leading-5 text-neutral-400 dark:text-neutral-500">
-              By continuing, you agree to Zomato&apos;s Terms of Service and
+              By continuing, you agree to SavorLoop&apos;s Terms of Service and
               Privacy Policy.
             </p>
           </section>

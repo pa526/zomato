@@ -33,11 +33,11 @@ function UserLogin() {
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
         <header className="flex items-center justify-between gap-4">
           <Link
-            aria-label="Zomato home"
+            aria-label="SavorLoop home"
             className="text-[1.8rem] font-bold leading-none tracking-[-0.08em] text-[#e23744]"
             to="/user/login"
           >
-            zomato
+            SavorLoop
           </Link>
           <nav
             aria-label="Account type"
@@ -94,7 +94,7 @@ function UserLogin() {
             <div className="rounded-3xl border border-neutral-200/80 bg-white p-6 shadow-[0_12px_50px_-28px_rgba(0,0,0,0.18)] sm:p-9 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-black/20">
               <div className="mb-8">
                 <p className="mb-3 text-sm font-medium text-[#e23744] dark:text-[#ff6573]">
-                  Welcome to Zomato
+                  Welcome to SavorLoop
                 </p>
                 <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">
                   Welcome back
@@ -153,7 +153,7 @@ function UserLogin() {
               </button>
 
               <p className="mt-7 text-center text-sm text-neutral-500 dark:text-neutral-400">
-                New to Zomato?{' '}
+                New to SavorLoop?{' '}
                 <Link
                   className="font-semibold text-[#d72f3c] hover:text-[#b92330] dark:text-[#ff7b86] dark:hover:text-[#ffa0a7]"
                   to="/user/register"
@@ -163,7 +163,7 @@ function UserLogin() {
               </p>
             </div>
             <p className="mt-5 text-center text-xs leading-5 text-neutral-400 dark:text-neutral-500">
-              By continuing, you agree to Zomato&apos;s Terms of Service and
+              By continuing, you agree to SavorLoop&apos;s Terms of Service and
               Privacy Policy.
             </p>
           </section>

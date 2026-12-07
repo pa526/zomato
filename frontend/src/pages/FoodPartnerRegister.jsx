@@ -36,11 +36,11 @@ function FoodPartnerRegister() {
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-5 py-5 sm:px-8 sm:py-7">
         <header className="flex items-center justify-between gap-4">
           <Link
-            aria-label="Zomato home"
+            aria-label="SavorLoop home"
             className="text-[1.8rem] font-bold leading-none tracking-[-0.08em] text-[#e23744]"
             to="/user/login"
           >
-            zomato
+            SavorLoop
           </Link>
           <nav
             aria-label="Account type"
@@ -100,7 +100,7 @@ function FoodPartnerRegister() {
                   Restaurant partner
                 </p>
                 <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">
-                  Grow with Zomato
+                  Grow with SavorLoop
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
                   Set up your restaurant partner account.
@@ -223,7 +223,7 @@ function FoodPartnerRegister() {
               </p>
             </div>
             <p className="mt-5 text-center text-xs leading-5 text-neutral-400 dark:text-neutral-500">
-              By continuing, you agree to Zomato&apos;s Terms of Service and
+              By continuing, you agree to SavorLoop&apos;s Terms of Service and
               Privacy Policy.
             </p>
           </section>
