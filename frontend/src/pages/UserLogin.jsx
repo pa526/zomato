@@ -17,7 +17,7 @@ function UserLogin() {
       console.log(data)
       if(data.success) {
         toast.success(data.message)
-        navigate("/")
+        navigate("/", { replace: true })
       } else {
         toast.error(data.message)
       }

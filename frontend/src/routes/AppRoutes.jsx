@@ -19,10 +19,8 @@ const AppRoutes = () => {
           <Route path="/" element={<Home/>} />
           <Route path="/saved" element={<Home/>} />
         </Route>
-        <Route element={<AuthRoute requiresAuth={false} />}>
-          <Route path="/user/register" element={<UserRegister />} />
-          <Route path="/user/login" element={<UserLogin />} />
-        </Route>
+        <Route path="/user/register" element={<UserRegister />} />
+        <Route path="/user/login" element={<UserLogin />} />
         <Route
           path="/food-partner/register"
           element={<FoodPartnerRegister />}
