@@ -57,7 +57,7 @@ const Home = () => {
     try {
       const { data } = await axios.get("http://localhost:3000/api/v1/auth/user/logout", { withCredentials: true })
       if (data.success) {
-        navigate("/user/login")
+        navigate("/user/login", { replace: true })
       } else {
         toast.error(data.message)
       }
