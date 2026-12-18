@@ -2,6 +2,7 @@ import axios from "axios"
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { toast } from "react-toastify"
+import { API_URL } from "../config/api"
 
 
 const Profile = () => {
@@ -12,7 +13,7 @@ const Profile = () => {
 
     const getProfile = async() => {
         try {
-            const {data} = await axios.get(`http://localhost:3000/api/v1/food-partner/${id}`, {withCredentials: true})
+            const {data} = await axios.get(`${API_URL}/api/v1/food-partner/${id}`, {withCredentials: true})
             //console.log(data)
             if(data.success) {
                 setFoodPartnerProfile(data.message[0])

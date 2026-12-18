@@ -33,8 +33,9 @@ const registerUser = async(req, res) => {
         const token = await createdUser.createToken();
 
         const options = {
-            httpOnly: true, 
-            secure: true
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         if(!token) {
@@ -80,7 +81,8 @@ const loginUser = async(req, res) => {
 
         const options = {
             httpOnly: true,
-            secure: true
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         return res
@@ -97,7 +99,8 @@ const logoutUser = async(req, res) => {
     try {
         const options = {
             httpOnly: true,
-            secure: true
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         res
@@ -112,6 +115,7 @@ const logoutUser = async(req, res) => {
 
 const registerFoodPartner = async(req, res) => {
     try {
+        console.log(req.body)
         const {name, email, password, contact, address} = req.body
 
         if([name, email, password, contact, address].some((field) => field?.trim() === "")) {
@@ -146,7 +150,8 @@ const registerFoodPartner = async(req, res) => {
 
         const options = {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         return res
@@ -187,7 +192,8 @@ const loginFoodPartner = async(req, res) => {
 
         const options = {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         return res
@@ -204,7 +210,8 @@ const logoutFoodPartner = async(req, res) => {
     try {
         const options = {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
         }
 
         return res
@@ -228,6 +235,9 @@ const getUser = async(req, res) => {
     }
 }
 
+const getFoodPartner = async(req, res) => {
+    return res.status(200).json({success: true})
+}
 
 
-export {registerUser, loginUser, logoutUser, registerFoodPartner, loginFoodPartner, logoutFoodPartner, getUser}
+export {registerUser, loginUser, logoutUser, registerFoodPartner, loginFoodPartner, logoutFoodPartner, getUser, getFoodPartner}

@@ -27,7 +27,9 @@ const AppRoutes = () => {
         />
         <Route path="/food-partner/login" element={<FoodPartnerLogin />} />
       
-        <Route path='/create-food' element={<CreateFood/>}/>
+        <Route element={<AuthRoute requiresAuth authType="food-partner" loginPath="/food-partner/login" />}>
+          <Route path="/create-food" element={<CreateFood />} />
+        </Route>
         <Route path='/food-partner/:id' element={<Profile/>}/>
       </Routes>
     </Router>

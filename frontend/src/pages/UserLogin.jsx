@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { API_URL } from '../config/api'
 
 function UserLogin() {
   const navigate = useNavigate()
@@ -13,7 +14,7 @@ function UserLogin() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const {data} = await axios.post("http://localhost:3000/api/v1/auth/user/login", user, {withCredentials: true});
+      const {data} = await axios.post(`${API_URL}/api/v1/auth/user/login`, user, {withCredentials: true});
       console.log(data)
       if(data.success) {
         toast.success(data.message)

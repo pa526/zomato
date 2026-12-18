@@ -1,8 +1,13 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 import { Navigate, Outlet } from "react-router-dom"
+import { API_URL } from "../config/api"
 
-const AuthRoute = ({ requiresAuth }) => {
+const AuthRoute = ({
+  requiresAuth,
+  authType = "user",
+  loginPath = "/user/login",
+}) => {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
@@ -11,7 +16,7 @@ const AuthRoute = ({ requiresAuth }) => {
 
     const checkAuthentication = async () => {
       try {
-        const { data } = await axios.get("http://localhost:3000/api/v1/auth/user", {
+        const { data } = await axios.get(`${API_URL}/api/v1/auth/${authType}`, {
           withCredentials: true,
         })
 
@@ -34,7 +39,7 @@ const AuthRoute = ({ requiresAuth }) => {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [authType])
 
   if (isCheckingAuth) {
     return (
@@ -45,7 +50,7 @@ const AuthRoute = ({ requiresAuth }) => {
   }
 
   if (requiresAuth) {
-    return isAuthenticated ? <Outlet /> : <Navigate to="/user/login" replace />
+    return isAuthenticated ? <Outlet /> : <Navigate to={loginPath} replace />
   }
 
   return isAuthenticated ? <Navigate to="/" replace /> : <Outlet />

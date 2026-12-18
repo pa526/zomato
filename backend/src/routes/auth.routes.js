@@ -1,6 +1,6 @@
 import express from "express"
-import { getUser, loginFoodPartner, loginUser, logoutFoodPartner, logoutUser, registerFoodPartner, registerUser } from "../controllers/auth.controllers.js"
-import { verifyUser } from "../middlewares/auth.middleware.js"
+import { getFoodPartner, getUser, loginFoodPartner, loginUser, logoutFoodPartner, logoutUser, registerFoodPartner, registerUser } from "../controllers/auth.controllers.js"
+import { verifyFoodPartner, verifyUser } from "../middlewares/auth.middleware.js"
 
 const router = express.Router()
 
@@ -14,5 +14,6 @@ router.route("/user").get(verifyUser ,getUser)
 router.route("/food-partner/register").post(registerFoodPartner)
 router.route("/food-partner/login").post(loginFoodPartner)
 router.route("/food-partner/logout").get(logoutFoodPartner)
+router.route("/food-partner").get(verifyFoodPartner, getFoodPartner)
 
 export default router

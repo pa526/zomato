@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { API_URL } from '../config/api'
 
 function FoodPartnerRegister() {
   const navigate = useNavigate()
@@ -16,7 +17,7 @@ function FoodPartnerRegister() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const {data} = await axios.post("http://localhost:3000/api/v1/auth/food-partner/register", foodPartner, {withCredentials: true});
+      const {data} = await axios.post(`${API_URL}/api/v1/auth/food-partner/register`, foodPartner, {withCredentials: true});
       
       if(data.success) {
         toast.success(data.message)

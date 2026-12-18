@@ -2,6 +2,7 @@ import axios from "axios"
 import { useEffect, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
+import { API_URL } from "../config/api"
 
 const Home = () => {
 
@@ -22,7 +23,7 @@ const Home = () => {
   const saveVideo = async(foodId) => {
     setIsSavingFood(true)
     try {
-      const {data} = await axios.post("http://localhost:3000/api/v1/food/save", {foodId}, {withCredentials: true})
+      const {data} = await axios.post(`${API_URL}/api/v1/food/save`, {foodId}, {withCredentials: true})
       //console.log(data)
       if(data.success) {
         toast.success(data.message)
@@ -55,7 +56,7 @@ const Home = () => {
 
   const logout = async() => {
     try {
-      const { data } = await axios.get("http://localhost:3000/api/v1/auth/user/logout", { withCredentials: true })
+      const { data } = await axios.get(`${API_URL}/api/v1/auth/user/logout`, { withCredentials: true })
       if (data.success) {
         navigate("/user/login", { replace: true })
       } else {
@@ -69,7 +70,7 @@ const Home = () => {
   const getSaveVideos = async() => {
     setIsSavedLoading(true)
     try {
-      const {data} = await axios.get("http://localhost:3000/api/v1/food/get", {withCredentials: true})
+      const {data} = await axios.get(`${API_URL}/api/v1/food/get`, {withCredentials: true})
       //console.log(data)
       if(data.success) {
         setSaveFoodIds(
@@ -86,7 +87,7 @@ const Home = () => {
 
   const getUser = async() => {
     try {
-      const {data} = await axios.get("http://localhost:3000/api/v1/auth/user", {withCredentials: true})
+      const {data} = await axios.get(`${API_URL}/api/v1/auth/user`, {withCredentials: true})
      
       if(data.success) {
         setLikedFoodIds(data.likedItems.map((item) => String(item.food)))
@@ -99,7 +100,7 @@ const Home = () => {
  
   const likeVideo = async(foodId) => {
     try {
-      const {data} = await axios.post("http://localhost:3000/api/v1/food/like", {foodId}, {withCredentials: true})
+      const {data} = await axios.post(`${API_URL}/api/v1/food/like`, {foodId}, {withCredentials: true})
       //console.log(data)
       if(data.success) {
         toast.success(data.message)
@@ -133,7 +134,7 @@ const Home = () => {
     setComments([])
     setIsCommentsLoading(true)
     try {
-      const { data } = await axios.get(`http://localhost:3000/api/v1/food/${foodId}/comments`, { withCredentials: true })
+      const { data } = await axios.get(`${API_URL}/api/v1/food/${foodId}/comments`, { withCredentials: true })
       if (data.success) setComments(data.comments)
     } catch (error) {
       toast.error(error.response?.data?.message || error.message)
@@ -150,7 +151,7 @@ const Home = () => {
     setIsPostingComment(true)
     try {
       const { data: response } = await axios.post(
-        "http://localhost:3000/api/v1/food/comment",
+        `${API_URL}/api/v1/food/comment`,
         { foodId: activeCommentFood, content },
         { withCredentials: true }
       )
@@ -174,7 +175,7 @@ const Home = () => {
 
   const getVideo = async() => {
     try {
-      const {data} = await axios.get("http://localhost:3000/api/v1/food/", {withCredentials: true})
+      const {data} = await axios.get(`${API_URL}/api/v1/food/`, {withCredentials: true})
       //console.log(data);
       if(data.success) {
         //console.log(data)

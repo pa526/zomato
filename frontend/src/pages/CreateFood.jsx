@@ -3,6 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { API_URL } from "../config/api";
 
 const CreateFood = () => {
   const navigate = useNavigate()
@@ -22,7 +23,7 @@ const CreateFood = () => {
       formData.append("description", description);
       formData.append("video", videoFile);
 
-      const {data} = await axios.post("http://localhost:3000/api/v1/food/create", formData, {withCredentials: true});
+      const {data} = await axios.post(`${API_URL}/api/v1/food/create`, formData, {withCredentials: true});
       console.log(data);
       if(data.success) {
         toast.success(data.message)
