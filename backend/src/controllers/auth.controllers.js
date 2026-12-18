@@ -9,13 +9,13 @@ const registerUser = async(req, res) => {
         const {fullName, email, password} = req.body;
 
         if([fullName, email, password].some((field) => field?.trim() === "")) {
-            return res.status(400).json({message: "Invalid user credentials"})
+            return res.status(400).json({success: false, message: "Invalid user credentials"})
         }
 
         const existedUser = await User.findOne({email});
 
         if(existedUser) {
-            return res.status(400).json({message: "User already exists"})
+            return res.status(400).json({success: false, message: "User already exists"})
         }
 
         const newUser = await User.create({
@@ -27,7 +27,7 @@ const registerUser = async(req, res) => {
         const createdUser = await User.findById(newUser._id).select("-password")
 
         if(!createdUser) {
-            return res.status(400).json({message: "Some error occured during registering the user"})
+            return res.status(400).json({success: false, message: "Some error occured during registering the user"})
         }
 
         const token = await createdUser.createToken();
@@ -39,13 +39,13 @@ const registerUser = async(req, res) => {
         }
 
         if(!token) {
-            return res.status(400).json({message: "token not found"})
+            return res.status(400).json({success: false, message: "token not found"})
         }
 
         return res
         .status(201)
         .cookie("userToken", token, options)
-        .json(createdUser, {message: "User created successfully", token})
+        .json(createdUser, {success: true, message: "User created successfully", token})
     } catch (error) {
         console.log(error);
         return res.status(500).json({message: "Internal Server Error"})
