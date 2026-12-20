@@ -10,9 +10,12 @@ function UserLogin() {
     email: "",
     password: "",
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isSubmitting) return
+    setIsSubmitting(true)
     try {
       const {data} = await axios.post(`${API_URL}/api/v1/auth/user/login`, user, {withCredentials: true});
       console.log(data)
@@ -25,6 +28,8 @@ function UserLogin() {
     } catch(error) {  
       console.log(error);
       toast.error(error);
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -146,11 +151,14 @@ function UserLogin() {
                 </div>
               </div>
               <button
-                className="mt-6 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
+                aria-busy={isSubmitting}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] disabled:cursor-not-allowed disabled:opacity-70 dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
+                disabled={isSubmitting}
                 type="button" 
                 onClick={handleSubmit}
               >
-                Log in
+                {isSubmitting && <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
+                {isSubmitting ? 'Logging in...' : 'Log in'}
               </button>
 
               <p className="mt-7 text-center text-sm text-neutral-500 dark:text-neutral-400">
