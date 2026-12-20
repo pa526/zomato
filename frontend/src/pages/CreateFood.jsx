@@ -14,9 +14,12 @@ const CreateFood = () => {
   const [videoFile, setVideoFile] = useState(null)
 
   const [videoPreview, setVideoPreview] = useState(null)
+  const [isUploading, setIsUploading] = useState(false)
 
   const createFood = async(e) => {
     e.preventDefault();
+    if (isUploading) return
+    setIsUploading(true)
     try {
       const formData = new FormData();
       formData.append("name", name);
@@ -34,6 +37,8 @@ const CreateFood = () => {
     } catch(error) {
       console.log(error.message);
       toast.error(error.message);
+    } finally {
+      setIsUploading(false)
     }
   }
 
@@ -143,8 +148,15 @@ const CreateFood = () => {
                 </div>
               </div>
 
-              <button onClick={createFood} className="mt-7 w-full rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] dark:bg-[#e94b58] dark:hover:bg-[#f05b67]" type="button">
-                Publish food post
+              <button
+                aria-busy={isUploading}
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#e23744] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#c92d3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e23744] disabled:cursor-not-allowed disabled:opacity-70 dark:bg-[#e94b58] dark:hover:bg-[#f05b67]"
+                disabled={isUploading}
+                onClick={createFood}
+                type="button"
+              >
+                {isUploading && <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
+                {isUploading ? 'Uploading...' : 'Publish food post'}
               </button>
             </div>
           </section>
